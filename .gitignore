@@ -1,0 +1,14 @@
+# Local source media and generated review artifacts
+playtest.mov
+*.mov
+aces-playtest-2026-06-03/
+exports/
+
+# Local save snapshots are useful while editing but should not be committed by default
+speed-ramp-saves/
+
+# Dependencies and system files
+node_modules/
+.DS_Store
+npm-debug.log*
+

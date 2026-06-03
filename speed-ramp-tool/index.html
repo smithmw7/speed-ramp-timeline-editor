@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Speed Ramp Editor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.24/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar">
+        <div>
+          <h1>Speed Ramp Editor</h1>
+          <p id="videoMeta">Loading playtest.mov</p>
+        </div>
+        <div class="top-actions">
+          <button id="saveVersion" class="btn btn-sm btn-secondary">Save version</button>
+          <button id="resetRamps" class="btn btn-sm btn-ghost">Reset ramps</button>
+          <button id="exportVideo" class="btn btn-sm btn-primary">Export ramped video</button>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="timestamp-panel">
+          <div class="panel-head">
+            <span>Timestamps</span>
+            <span id="stampCount" class="badge badge-neutral">0</span>
+          </div>
+          <div id="stampList" class="stamp-list"></div>
+        </aside>
+
+        <section class="editor-panel">
+          <div class="video-wrap">
+            <video id="video" src="/video/playtest.mov" preload="metadata"></video>
+          </div>
+
+          <div class="transport">
+            <button id="playPause" class="btn btn-circle btn-primary" aria-label="Play">▶</button>
+            <div class="time-readout">
+              <div class="source-time-row">
+                <span id="currentTime">00:00.00</span>
+                <span>/</span>
+                <span id="duration">00:00.00</span>
+                <span id="previewRate" class="preview-rate">1x</span>
+              </div>
+              <div class="normalized-time-row">
+                <span>Ramped</span>
+                <span id="normalizedCurrentTime">00:00.00</span>
+                <span>/</span>
+                <span id="normalizedDuration">00:00.00</span>
+              </div>
+            </div>
+            <input id="scrubber" class="range range-primary" type="range" min="0" max="1000" value="0" />
+          </div>
+
+          <div class="controls-grid">
+            <div class="control-context">
+              <span id="controlScope">Global defaults</span>
+            </div>
+            <label class="control">
+              <span id="speedLabel">Speed</span>
+              <input id="speed" class="range range-accent" type="range" min="1" max="100" step="0.25" value="8" />
+              <strong id="speedValue">8x</strong>
+            </label>
+            <label class="control">
+              <span>Easing</span>
+              <select id="easing" class="select select-bordered select-sm">
+                <option value="sine">Sine</option>
+                <option value="linear">Linear</option>
+                <option value="quad">Quad</option>
+                <option value="cubic">Cubic</option>
+                <option value="expo">Expo</option>
+              </select>
+            </label>
+            <label class="control">
+              <span>Ease in</span>
+              <input id="easeIn" class="input input-bordered input-sm" type="number" min="0" max="5" step="0.1" value="0.4" />
+            </label>
+            <label class="control">
+              <span>Ease out</span>
+              <input id="easeOut" class="input input-bordered input-sm" type="number" min="0" max="5" step="0.1" value="0.4" />
+            </label>
+          </div>
+
+          <div class="timeline-shell">
+            <div class="timeline-head">
+              <span>Timeline</span>
+              <span id="exportStatus"></span>
+            </div>
+            <div id="exportProgressWrap" class="export-progress hidden">
+              <progress id="exportProgress" class="progress progress-info" value="0" max="100"></progress>
+              <span id="exportProgressText">0%</span>
+            </div>
+            <div id="timeline" class="timeline">
+              <div id="playhead" class="playhead"></div>
+              <div id="rampLayer" class="ramp-layer"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
